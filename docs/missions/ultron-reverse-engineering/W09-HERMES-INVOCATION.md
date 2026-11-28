@@ -24,6 +24,8 @@ O processo MCP iniciado pelo Hermes carregou `policy.json` **antes** da migraç�
 
 O agente Hermes gravou `import_count=9`, que corresponde ao número de **bibliotecas vinculadas** retornadas por `reverse_dependency_analysis`/`reverse_analyze_dll`. A contagem de imports de funções do mesmo artefato é 46. O valor bruto está preservado no JSON do Hermes; nenhum resultado foi reescrito.
 
-## Tarefa Kanban
+## Tarefa Kanban — segunda prova independente
 
-A tarefa `t_d1a80857` (`afrantech-operacoes`) foi criada com idempotency key `ultron-re-w09-20261128` e chegou ao estado `running` com `session_id local-9e98d59c...` pelo dispatcher embutido. A prova definitiva de invocação vem da sessão one-shot acima, que concluiu e produziu o arquivo de evidência.
+A tarefa `t_d1a80857` (`afrantech-operacoes`) foi criada com idempotency key `ultron-re-w09-20261128`. `hermes kanban runs t_d1a80857` registra 2 execuções: a primeira `reclaimed` (`stale_lock=OptimusPrime:20768`, recuperação automática) e a segunda **`completed`** em 7 minutos. Status final: `done`, `completion_contract=local-only`, `last_failure_error=null`. Resumo da execução: 3 ferramentas do MCP (`detect`, `analyze_dll`, `generate_report`), nenhuma delas executou o alvo, JSON de recebimento validado e relatório em `reports/reverse-report-e4e96029e02fe6f1.md`.
+
+Isso confirma a cadeia por **dois caminhos independentes** (CLI one-shot e dispatcher Kanban), sem worker órfão ou duplicado ao final.
