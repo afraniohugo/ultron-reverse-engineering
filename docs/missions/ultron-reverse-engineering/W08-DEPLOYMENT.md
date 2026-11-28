@@ -7,7 +7,9 @@
 - Commit base em `main`: `61af3ca` — `feat: Ultron Reverse Engineering MCP (15 tools, read-only, audited)`.
 - Branch de implantação: `feat/ultron-re-w08-deployment`.
 - CI: `.github/workflows/ci.yml` — Python 3.12, `mcp` + `pytest`, testes portáteis (`test_policy_unit.py`, `test_audit_concurrency.py`) e `compileall`.
+- **CI real: 2 execuções PASS** (`unit` 10s e 15s) em https://github.com/afraniohugo/ultron-reverse-engineering/actions.
 - O CI não depende dos motores locais do OptimusPrime; testes que exigem Ghidra/Rizin/JADX ficam homologados apenas no host.
+- PR #1 aberto para revisão humana; **nenhum merge automático** executado.
 
 ## Registro no Project #6
 

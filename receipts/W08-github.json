@@ -1,0 +1,12 @@
+﻿{
+  "receipt_type": "W08_GITHUB_DEPLOYMENT",
+  "timestamp_utc": "2026-11-28T03:58:16.0216967Z",
+  "repository": "https://github.com/afraniohugo/ultron-reverse-engineering",
+  "base_commit": "61af3ca",
+  "deployment_commit": "5256c48",
+  "pull_request": "https://github.com/afraniohugo/ultron-reverse-engineering/pull/1",
+  "project": { "number": 6, "owner": "afraniohugo", "item_id": "PVTI_lAHOBKS4_c4Bs7_KzhMjq8I" },
+  "release": "https://github.com/afraniohugo/ultron-reverse-engineering/releases/tag/v0.1.0",
+  "status": "PR_OPEN_AWAITING_HUMAN_REVIEW",
+  "note": "Nenhum merge automático executado conforme regra de governanca."
+}
