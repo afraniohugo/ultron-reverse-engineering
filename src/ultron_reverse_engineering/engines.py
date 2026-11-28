@@ -8,11 +8,17 @@ from __future__ import annotations
 
 import json
 import subprocess
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 CREATE_NO_WINDOW = 0x08000000
+
+# Sondas de versão são caras sob contenção de RAM. O cached TTL evita que cada
+# chamada de reverse_health lance novamente todos os motores.
+_VERSION_CACHE: dict[str, tuple[float, str | None]] = {}
+_VERSION_TTL_S = 3600.0
 
 ENGINE_SPECS: tuple[dict[str, Any], ...] = (
     {
@@ -138,7 +144,8 @@ class EngineRegistry:
             raise RuntimeError(f"ENGINE_UNAVAILABLE:{engine_id}")
         return engine
 
-    def probe(self, timeout_ms: int = 12_000) -> list[dict[str, Any]]:
+    def probe(self, timeout_ms: int = 20_000, force: bool = False) -> list[dict[str, Any]]:
+        now = time.monotonic()
         rows: list[dict[str, Any]] = []
         for engine in self.engines.values():
             row: dict[str, Any] = {
@@ -150,20 +157,43 @@ class EngineRegistry:
                 "path": engine.exe if engine.available else None,
                 "version": None,
                 "status": "INSTALLED" if engine.available else "UNAVAILABLE",
+                "cached": False,
             }
-            if engine.available:
-                result = run_command(
-                    [engine.exe, *engine.version_args],
-                    timeout_ms=timeout_ms,
-                    max_output_chars=4_000,
-                )
-                if result["timed_out"]:
-                    row["status"] = "VERSION_TIMEOUT"
+            if not engine.available:
+                rows.append(row)
+                continue
+            cached = _VERSION_CACHE.get(engine.id)
+            if cached and not force and now - cached[0] < _VERSION_TTL_S:
+                row.update({"version": cached[1], "status": "CACHED", "cached": True})
+                rows.append(row)
+                continue
+            result = run_command(
+                [engine.exe, *engine.version_args],
+                timeout_ms=timeout_ms,
+                max_output_chars=4_000,
+            )
+            if result["timed_out"]:
+                if cached:
+                    row.update(
+                        {
+                            "version": cached[1],
+                            "status": "CACHED_TIMEOUT_FALLBACK",
+                            "cached": True,
+                            "note": "Sonda atual expirou; último valor verificado reaproveitado (TTL expirado).",
+                        }
+                    )
                 else:
-                    text = (result["stdout"] or result["stderr"] or "").strip()
-                    row["version"] = text.splitlines()[0][:240] if text else None
-                    if result["returncode"] not in (0, None):
-                        row["status"] = "INSTALLED_VERSION_STDERR" if text else "PROBE_FAILED"
+                    row["status"] = "VERSION_TIMEOUT"
+            else:
+                text = (result["stdout"] or result["stderr"] or "").strip()
+                version = text.splitlines()[0][:240] if text else None
+                _VERSION_CACHE[engine.id] = (now, version)
+                row.update(
+                    {
+                        "version": version,
+                        "status": "INSTALLED" if version else "PROBE_EMPTY",
+                    }
+                )
             rows.append(row)
         return rows
 

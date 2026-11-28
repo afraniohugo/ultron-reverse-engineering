@@ -11,7 +11,7 @@
   "default_timeout_ms": 120000,
   "max_concurrency": 2,
   "authorization_required": false,
-  "audit_path": "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\audit\\reverse-audit.jsonl",
+  "audit_path": "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\audit\\reverse-audit-v2.jsonl",
   "reports_dir": "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\reports",
   "work_dir": "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\work"
 }
