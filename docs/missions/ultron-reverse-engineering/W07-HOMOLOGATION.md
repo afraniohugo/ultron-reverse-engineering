@@ -21,9 +21,12 @@
 
 ## Testes
 
-- `pytest tests/test_mcp_tools.py -q` → **13/13 PASS** (ambiente com motores locais).
+- `pytest tests --basetemp=.pytesttmp -q` → **18/18 PASS** (execução final consolidada).
 - `pytest tests/test_policy_unit.py tests/test_audit_concurrency.py -q` → **5/5 PASS** (portáteis, CI).
+- CI no GitHub: **2 execuções `unit` PASS** (10s e 15s).
 - `tests/mcp_transport_smoke.py` → **PASS**.
+- `reverse_health` via harness: 15 tools, `mode=read-only`, auditoria `chain_intact=true` (51 entradas).
+- Nota: em uma instância stdio antiga do harness, a sonda de versão de Ghidra/Rizin/rz-bin retornou `VERSION_TIMEOUT` sob contenção de RAM; as mesmas ferramentas foram validadas como `INSTALLED` em sondas diretas e o parser nativo/Rizin operaram normalmente.
 
 ## Limitações que impedem homologação total
 
