@@ -1,13 +1,12 @@
 # STATE — Ultron Reverse Engineering
 
-**Atualizado:** 2026-11-28 | **Executor:** OpenCode | **Orquestrador:** Hermes Agent
+**Atualizado:** 2026-11-28 (W08) | **Executor:** OpenCode | **Orquestrador:** Hermes Agent
 
 - **Objetivo:** Ultron Reverse Engineering instalado, funcional, integrado ao MCP e acessível por agentes autorizados.
-- **Branch/PR:** repo local recém-criado em `E:\IA LOCAL\GitHub\ultron-reverse-engineering`; PR W08 pendente.
-- **WS atual:** W02 (validação da toolchain instalada; sem reinstalação).
-- **Concluídos:** W01 — inventário completo (ver `W01-INVENTORY.md`).
-- **Bloqueios:** nenhum bloqueio de execução. Limitações declaradas: YARA/DIE/Cutter/ilspycmd ausentes; IDA Pro sem licença confirmada; GPU em HOLD (não utilizada).
-- **Próxima ação exata:** validar versões/integridade da toolchain existente e gravar `W02-VALIDATION.md` + receipt; em seguida implementar `policy.py`, `audit.py`, `resilience.py`, `engines.py` e adaptadores.
-- **Evidências:** `docs/missions/ultron-reverse-engineering/W01-INVENTORY.md`; `C:\Users\Afranio\.config\opencode\opencode.json` (MCP REA ativo); tool REA listadas nesta sessão.
-- **Commit SHA:** n/a (repo sem commit inicial ainda).
-- **Segurança:** GameGuard preservado; nenhum motor executado com alvo desconhecido; nenhuma credencial registrada.
+- **Repo:** https://github.com/afraniohugo/ultron-reverse-engineering — base `main` @ `61af3ca`; branch `feat/ultron-re-w08-deployment`.
+- **Concluídos:** W01 inventário · W02 validação sem duplicação · W03 MCP 15 tools · W04 integração (OpenCode/SurrealDB/skills) · W05 9 casos de uso · W06 política e testes · W07 homologação · W08 implantação (PR/CI/release/Project #6).
+- **Bloqueios:** nenhum bloqueio de execução. Limitações declaradas em `W07-HOMOLOGATION.md` (Hermes-side chamada viva, Ghidra profundo, YARA/DIE/Cutter/IDA Pro).
+- **Próxima ação exata:** revisão humana do PR e merge; consume do checkpoint SurrealDB pelo Hermes; homologação futura de YARA nativo e descompilação C via Ghidra/REA.
+- **Evidências:** `W01-INVENTORY.md`, `W02-VALIDATION.md`, `W04-INTEGRATION.md`, `W05-USE-CASES.md`, `W07-HOMOLOGATION.md`, `receipts/`, `audit/reverse-audit.jsonl`.
+- **Commit SHA:** `61af3ca` (base) + commit de implantação na branch.
+- **Segurança:** GameGuard preservado; nenhum alvo desconhecido executado; nenhuma credencial em relatórios; auditoria com corrente íntegra sob concorrência.
