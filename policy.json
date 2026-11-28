@@ -1,0 +1,17 @@
+{
+  "allowed_roots": [
+    "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\samples",
+    "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\work",
+    "E:\\IA LOCAL\\lab",
+    "E:\\IA LOCAL\\tools",
+    "D:\\IA_Local\\ReverseEngineering\\Tools"
+  ],
+  "max_file_bytes": 268435456,
+  "max_output_chars": 400000,
+  "default_timeout_ms": 120000,
+  "max_concurrency": 2,
+  "authorization_required": false,
+  "audit_path": "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\audit\\reverse-audit.jsonl",
+  "reports_dir": "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\reports",
+  "work_dir": "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\work"
+}

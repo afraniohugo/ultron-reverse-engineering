@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+work/
+audit/*.jsonl
+audit/*.lock
+reports/*.md
+reports/*.json
+samples/*.exe
+samples/*.apk
+backups/

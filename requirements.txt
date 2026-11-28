@@ -1,0 +1,3 @@
+# O SDK MCP já está instalado no Python 3.12 do host (verificado em W01).
+# Nenhuma dependência de motor é instalada por este pacote: a toolchain existente é reutilizada.
+mcp>=1.0.0

@@ -1,0 +1,105 @@
+{
+  "receipt_type": "W02_TOOLCHAIN_VALIDATION",
+  "timestamp_utc": "2026-11-28T03:30:21.395038+00:00",
+  "host": "OptimusPrime",
+  "result": "PASS_NO_DUPLICATE_INSTALL",
+  "engines": [
+    {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "license": "Apache-2.0",
+      "role": "descompilação nativa / headless",
+      "available": true,
+      "path": "E:\\IA LOCAL\\tools\\ghidra\\support\\analyzeHeadless.bat",
+      "version": "Headless Analyzer Usage: analyzeHeadless",
+      "status": "INSTALLED_VERSION_STDERR"
+    },
+    {
+      "id": "rizin",
+      "name": "Rizin",
+      "license": "LGPL-3.0",
+      "role": "análise estática rápida / funções / imports / exports",
+      "available": true,
+      "path": "D:\\IA_Local\\ReverseEngineering\\Tools\\rizin\\bin\\rizin.exe",
+      "version": "rizin 0.9.1 @ windows-x86-64",
+      "status": "INSTALLED"
+    },
+    {
+      "id": "rz-bin",
+      "name": "rz-bin",
+      "license": "LGPL-3.0",
+      "role": "metadados de binário em JSON",
+      "available": true,
+      "path": "D:\\IA_Local\\ReverseEngineering\\Tools\\rizin\\bin\\rz-bin.exe",
+      "version": "rz-bin 0.9.1 @ windows-x86-64",
+      "status": "INSTALLED"
+    },
+    {
+      "id": "jadx",
+      "name": "JADX",
+      "license": "Apache-2.0",
+      "role": "descompilação Android DEX → Java",
+      "available": true,
+      "path": "D:\\IA_Local\\ReverseEngineering\\Tools\\Android\\jadx\\bin\\jadx.bat",
+      "version": "1.5.6",
+      "status": "INSTALLED"
+    },
+    {
+      "id": "apktool",
+      "name": "APKTool",
+      "license": "Apache-2.0",
+      "role": "decodificação estrutural de APK / manifest / permissões",
+      "available": true,
+      "path": "E:\\IA LOCAL\\tools\\apktool\\apktool.bat",
+      "version": "3.0.3",
+      "status": "INSTALLED"
+    },
+    {
+      "id": "java",
+      "name": "JDK 21",
+      "license": "GPL-2.0-with-classpath-exception",
+      "role": "runtime para JADX/APKTool/Ghidra",
+      "available": true,
+      "path": "E:\\IA LOCAL\\tools\\jdk21\\bin\\java.exe",
+      "version": "openjdk version \"21.0.13\" 2026-10-20 LTS",
+      "status": "INSTALLED"
+    },
+    {
+      "id": "wabt",
+      "name": "WABT",
+      "license": "Apache-2.0",
+      "role": "inspeção de WebAssembly",
+      "available": true,
+      "path": "D:\\IA_Local\\ReverseEngineering\\Tools\\wabt\\bin\\wasm-objdump.exe",
+      "version": "1.0.42",
+      "status": "INSTALLED"
+    },
+    {
+      "id": "tshark",
+      "name": "Wireshark tshark",
+      "license": "GPL-2.0+",
+      "role": "capturas de rede registradas",
+      "available": true,
+      "path": "D:\\IA_Local\\ReverseEngineering\\Tools\\wireshark\\tshark.exe",
+      "version": "TShark (Wireshark) 4.6.9 (v4.6.9-0-g2d548b197c75).",
+      "status": "INSTALLED"
+    },
+    {
+      "id": "mingw-gcc",
+      "name": "MinGW gcc",
+      "license": "GPL-3.0",
+      "role": "compilação de artefatos de teste próprios",
+      "available": true,
+      "path": "D:\\IA_Local\\ReverseEngineering\\Tools\\mingw\\bin\\gcc.exe",
+      "version": "gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0",
+      "status": "INSTALLED"
+    }
+  ],
+  "audit_chain": {
+    "entries": 25,
+    "chain_intact": true,
+    "broken_at": null,
+    "head": "faab8c6bca0f6bc5b251e39e7c623ddd967837820d46cba054c744ef1d4ec8e2"
+  },
+  "sha256_receipt_input": "e6d8adf0cee9d83d536ee0af56ebb0712a2111e5a7f0244d5d9af23e203df6e1"
+}
