@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "tool": "reverse_detect_binary",
+  "engine": "builtin-detect",
+  "decision": "ALLOWED",
+  "target": "hello_v2.exe",
+  "sha256": "89a590e7d45f3c253453400bc797e780e79de4811da43440aab1032e396cc7ca",
+  "duration_ms": 30,
+  "data": {
+    "detection": {
+      "magic": "4d5a90000300000004000000ffff0000",
+      "format": "PE",
+      "details": {
+        "machine": "0x8664",
+        "architecture": "x86-64",
+        "sections": 18,
+        "pe_offset": 128
+      }
+    },
+    "limitations": []
+  },
+  "error": null,
+  "limitations": [],
+  "audit_id": "262730eb9221c737",
+  "identity": "ops-gateway",
+  "via": "ultron-next->ultron-reverse-cli"
+}
