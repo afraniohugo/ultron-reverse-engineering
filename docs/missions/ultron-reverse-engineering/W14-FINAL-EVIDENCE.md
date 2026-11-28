@@ -14,8 +14,8 @@
 | CI | GitHub Actions `unit` PASS (múltiplas execuções) |
 | PR | #1 `OPEN`, `MERGEABLE`, revisão humana pendente (W12) |
 | Skill | distribuída para OpenCode, Hermes, Codex, Gemini, Copilot, Ultron Next; ChatGPT via Handoff (W13) |
-| Hermes | invocação real concluída: 2 ferramentas `mcp__ultron_reverse_engineering__reverse_*`, audit IDs `8510679c9e9e8ae0`/`acec8c4f6080f5c2`, `receipts/W09-hermes-result.json` (W09) |
-| Auditoria | duas correntes íntegras: legado `entries=2` (Hermes) e v2 `entries=19` (OpenCode/CI) |
+| Hermes | invocação real concluída por dois caminhos; versão canônica em `receipts/W09-hermes-result.json` com 3 ferramentas e audit IDs `6d23e7ccd396138f`/`5ab600d9d76d0b0a`/`7a4c8aeebcf96675` (W09) |
+| Auditoria | duas correntes íntegras: legado `entries=2` (sessão one-shot) e v2 `entries=23` (Kanban/OpenCode/CI) |
 
 ## Registro no SurrealDB
 

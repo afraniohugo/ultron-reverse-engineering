@@ -13,12 +13,13 @@
 - Ferramentas chamadas (confirmado no JSON): `mcp__ultron_reverse_engineering__reverse_detect_binary` e `mcp__ultron_reverse_engineering__reverse_analyze_dll`.
 - SHA-256 do alvo: `c1f1d8f1d361efec895ea47e993314203154d5d76ef28beb7a7d9a32f52d6522` (idêntico ao registrado pelo OpenCode).
 - Detecção reportada: `PE|PE32+|x86-64|18 sections`.
-- Audit IDs: `8510679c9e9e8ae0` e `acec8c4f6080f5c2`.
+- Audit IDs da sessão one-shot: `8510679c9e9e8ae0` e `acec8c4f6080f5c2` (log legado).
+- Audit IDs canônicos da tarefa Kanban (versão final de `receipts/W09-hermes-result.json`): `6d23e7ccd396138f`, `5ab600d9d76d0b0a`, `7a4c8aeebcf96675` (todos presentes em `reverse-audit-v2.jsonl`).
 - Nenhum binário foi executado; nenhum serviço produtivo alterado.
 
 ## Rastreabilidade da auditoria
 
-O processo MCP iniciado pelo Hermes carregou `policy.json` **antes** da migração para `reverse-audit-v2.jsonl`; por isso seus dois registros estão em `audit/reverse-audit.jsonl` (legado), enquanto os processos posteriores usam `audit/reverse-audit-v2.jsonl`. **Ambas as correntes foram verificadas como íntegras** (`entries=2` e `entries=19`, `chain_intact=true`). Isso é uma decorrência de ciclo de vida de instância stdio, não uma perda de evidência.
+A sessão one-shot carregou `policy.json` **antes** da migração para `reverse-audit-v2.jsonl`; por isso seus dois registros estão em `audit/reverse-audit.jsonl` (legado). O worker do Kanban, iniciado depois, gravou os 3 registros canônicos em `audit/reverse-audit-v2.jsonl`. **Ambas as correntes foram verificadas como íntegras** (`entries=2` e `entries=23`, `chain_intact=true`). Isso é uma decorrência de ciclo de vida de instância stdio, não perda de evidência.
 
 ## Nuance no campo `import_count`
 
