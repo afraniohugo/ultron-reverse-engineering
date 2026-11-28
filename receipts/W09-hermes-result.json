@@ -1,0 +1,19 @@
+{
+  "tools_called": [
+    "mcp__ultron_reverse_engineering__reverse_detect_binary",
+    "mcp__ultron_reverse_engineering__reverse_analyze_dll",
+    "mcp__ultron_reverse_engineering__reverse_generate_report"
+  ],
+  "sha256": "c1f1d8f1d361efec895ea47e993314203154d5d76ef28beb7a7d9a32f52d6522",
+  "detection_format": "PE32+ x86-64 18 sections",
+  "import_count": 9,
+  "report_path": "E:/IA LOCAL/GitHub/ultron-reverse-engineering/reports/reverse-report-e4e96029e02fe6f1.md",
+  "audit_ids": [
+    "6d23e7ccd396138f",
+    "5ab600d9d76d0b0a",
+    "7a4c8aeebcf96675"
+  ],
+  "target_file": "E:/IA LOCAL/GitHub/ultron-reverse-engineering/samples/hello_v1.exe",
+  "timestamp": "2026-11-28T03:22:47-03:00",
+  "status": "COMPLETED"
+}

@@ -27,7 +27,7 @@ DEFAULT_CONFIG: dict = {
     "max_output_chars": 400_000,
     "default_timeout_ms": 120_000,
     "max_concurrency": 2,
-    "audit_path": str(REPO_ROOT / "audit" / "reverse-audit.jsonl"),
+    "audit_path": str(REPO_ROOT / "audit" / "reverse-audit-v2.jsonl"),
     "reports_dir": str(REPO_ROOT / "reports"),
     "work_dir": str(REPO_ROOT / "work"),
     "authorization_required": False,

@@ -9,7 +9,9 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import os
 import time
+import uuid
 from pathlib import Path
 from typing import Any, Callable
 
@@ -30,6 +32,9 @@ registry = EngineRegistry()
 breakers = BreakerRegistry()
 limiter = ConcurrencyLimiter(int(policy.config["max_concurrency"]))
 TOOL_TIMEOUT = int(policy.config["default_timeout_ms"])
+INSTANCE_ID = uuid.uuid4().hex[:12]
+INSTANCE_STARTED = time.monotonic()
+INSTANCE_STARTED_UTC = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
 
 
 def _redact(value: Any) -> Any:
@@ -199,6 +204,10 @@ def reverse_health() -> dict[str, Any]:
         "product": "ultron-reverse-engineering",
         "version": __version__,
         "mode": "read-only",
+        "instance_id": INSTANCE_ID,
+        "pid": os.getpid(),
+        "started_utc": INSTANCE_STARTED_UTC,
+        "uptime_s": int(time.monotonic() - INSTANCE_STARTED),
         "utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "policy": {
             "allowed_roots": [str(p) for p in policy.roots],
@@ -373,7 +382,7 @@ def reverse_decompile_function(
             data.setdefault("limitations", []).append("Motor JADX selecionado automaticamente para artefato Java/Android.")
             return {"decompilation": data}
         if engine == "ghidra":
-            deep = rea_adapter.deep_overview(p, max(TOOL_TIMEOUT, 300_000))
+            deep = rea_adapter.decompile(p, function, max(TOOL_TIMEOUT, 600_000))
             data: dict[str, Any] = {"rea": deep}
             if not deep.get("available"):
                 data["fallback"] = rizin_adapter.pseudocode(p, function, TOOL_TIMEOUT, registry=registry)

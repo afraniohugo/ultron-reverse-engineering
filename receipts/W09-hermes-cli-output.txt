@@ -1,0 +1,6 @@
+Ambas as ferramentas do MCP `ultron_reverse_engineering` executaram com sucesso sobre `samples/hello_v1.exe`:
+
+- `reverse_detect_binary`: identificou o arquivo como PE/PE32+ x86-64, 18 se├º├Áes, sem executar.
+- `reverse_analyze_dll`: an├ílise est├ítica de biblioteca (n├úo ├® DLL real), 9 bibliotecas importadas listadas.
+
+O JSON foi escrito em `E:/IA LOCAL/GitHub/ultron-reverse-engineering/receipts/W09-hermes-result.json` com todos os campos solicitados: `tools_called`, `sha256`, `detection_format`, `import_count`, `report_path` e `audit_ids`. Nenhum servi├ºo produtivo foi alterado.
