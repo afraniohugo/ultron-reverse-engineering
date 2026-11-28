@@ -1,0 +1,23 @@
+{
+  "tool": "reverse_analyze_executable",
+  "sha256": "89a590e7d45f3c253453400bc797e780e79de4811da43440aab1032e396cc7ca",
+  "format": "PE",
+  "metadata": {
+    "engine": "rizin",
+    "arch": "x86-64",
+    "bits": 64,
+    "class": "PE32+",
+    "os": "windows",
+    "subsystem": 3,
+    "entrypoint": "0x105f",
+    "imagebase": "0x140000000",
+    "sections": 18,
+    "pe_offset": 128,
+    "section_names": [
+      ".text", ".data", ".rdata", "/4", ".pdata", ".xdata", ".bss", ".idata",
+      ".tls", ".rsrc", ".reloc", "/14", "/29", "/41", "/55", "/67", "/80", "/91"
+    ]
+  },
+  "audit_id": "b2e8d9dca3e23eda",
+  "status": "OK"
+}

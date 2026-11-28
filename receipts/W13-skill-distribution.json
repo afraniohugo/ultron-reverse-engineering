@@ -1,11 +1,7 @@
 {
-  "timestamp_utc": "2026-11-28T04:25:20.432563+00:00",
+  "timestamp_utc": "2026-11-28T13:36:23.979744+00:00",
   "skill_sha256": "13669ae6454bafc0b25b41ea476fff40d9f53762f9d17cf4b60a3dbd57bb49dd",
   "changes": [
-    "skill_copy:C:\\Users\\Afranio\\.codex\\skills\\ultron-reverse-engineering\\SKILL.md",
-    "skill_copy:C:\\Users\\Afranio\\.gemini\\skills\\ultron-reverse-engineering\\SKILL.md",
-    "skill_copy:C:\\Users\\Afranio\\.copilot\\skills\\ultron-reverse-engineering\\SKILL.md",
-    "skill_copy:C:\\Users\\Afranio\\.agents\\skills\\ultron-reverse-engineering\\SKILL.md",
     "deployment_receipt:E:\\IA LOCAL\\skills-compartilhadas\\DEPLOYMENT-RECEIPT-20261128-ULTRON-RE.md",
     "chatgpt_handoff:E:\\IA LOCAL\\knowledge\\hermes\\handoffs\\handoff_hermes\\inbox\\20261128_ULTRON_RE_SKILL.md"
   ],
