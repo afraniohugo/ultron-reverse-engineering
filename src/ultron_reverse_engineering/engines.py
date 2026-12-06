@@ -7,6 +7,8 @@ conhecidos são invocados, sempre com o alvo como argumento de dados.
 from __future__ import annotations
 
 import json
+import os
+import shutil
 import subprocess
 import time
 from dataclasses import dataclass
@@ -20,16 +22,44 @@ CREATE_NO_WINDOW = 0x08000000
 _VERSION_CACHE: dict[str, tuple[float, str | None]] = {}
 _VERSION_TTL_S = 3600.0
 
+
+def _candidates(
+    env_var: str,
+    which_names: tuple[str, ...],
+    *defaults: str,
+    dir_env: tuple[str, str] | None = None,
+) -> list[str]:
+    """Build deduplicated candidate executable paths from env, PATH, and defaults."""
+    out: list[str] = []
+    direct = os.environ.get(env_var, "").strip()
+    if direct:
+        out.append(direct)
+    if dir_env:
+        base_var, rel = dir_env
+        base = os.environ.get(base_var, "").strip()
+        if base:
+            out.append(str(Path(base) / rel))
+    for name in which_names:
+        found = shutil.which(name)
+        if found:
+            out.append(found)
+    out.extend(defaults)
+    return list(dict.fromkeys(out))
+
+
 ENGINE_SPECS: tuple[dict[str, Any], ...] = (
     {
         "id": "ghidra",
         "name": "Ghidra",
         "license": "Apache-2.0",
         "role": "descompilação nativa / headless",
-        "candidates": [
+        "candidates": _candidates(
+            "ULTRON_RE_GHIDRA_BIN",
+            ("analyzeHeadless.bat", "analyzeHeadless"),
             r"E:\IA LOCAL\tools\ghidra\support\analyzeHeadless.bat",
             r"D:\IA_Local\ReverseEngineering\Tools\Ghidra\ghidra_12.1.4_PUBLIC\support\analyzeHeadless.bat",
-        ],
+            dir_env=("GHIDRA_INSTALL_DIR", "support/analyzeHeadless.bat"),
+        ),
         "version_args": ["-version"],
         "optionally_version_exit_zero": False,
     },
@@ -38,7 +68,11 @@ ENGINE_SPECS: tuple[dict[str, Any], ...] = (
         "name": "Rizin",
         "license": "LGPL-3.0",
         "role": "análise estática rápida / funções / imports / exports",
-        "candidates": [r"D:\IA_Local\ReverseEngineering\Tools\rizin\bin\rizin.exe"],
+        "candidates": _candidates(
+            "ULTRON_RE_RIZIN_BIN",
+            ("rizin",),
+            r"D:\IA_Local\ReverseEngineering\Tools\rizin\bin\rizin.exe",
+        ),
         "version_args": ["-v"],
         "optionally_version_exit_zero": True,
     },
@@ -47,7 +81,11 @@ ENGINE_SPECS: tuple[dict[str, Any], ...] = (
         "name": "rz-bin",
         "license": "LGPL-3.0",
         "role": "metadados de binário em JSON",
-        "candidates": [r"D:\IA_Local\ReverseEngineering\Tools\rizin\bin\rz-bin.exe"],
+        "candidates": _candidates(
+            "ULTRON_RE_RZ_BIN",
+            ("rz-bin",),
+            r"D:\IA_Local\ReverseEngineering\Tools\rizin\bin\rz-bin.exe",
+        ),
         "version_args": ["-v"],
         "optionally_version_exit_zero": True,
     },
@@ -56,7 +94,11 @@ ENGINE_SPECS: tuple[dict[str, Any], ...] = (
         "name": "JADX",
         "license": "Apache-2.0",
         "role": "descompilação Android DEX → Java",
-        "candidates": [r"D:\IA_Local\ReverseEngineering\Tools\Android\jadx\bin\jadx.bat"],
+        "candidates": _candidates(
+            "ULTRON_RE_JADX_BIN",
+            ("jadx", "jadx.bat"),
+            r"D:\IA_Local\ReverseEngineering\Tools\Android\jadx\bin\jadx.bat",
+        ),
         "version_args": ["--version"],
         "optionally_version_exit_zero": True,
     },
@@ -65,7 +107,11 @@ ENGINE_SPECS: tuple[dict[str, Any], ...] = (
         "name": "APKTool",
         "license": "Apache-2.0",
         "role": "decodificação estrutural de APK / manifest / permissões",
-        "candidates": [r"E:\IA LOCAL\tools\apktool\apktool.bat"],
+        "candidates": _candidates(
+            "ULTRON_RE_APKTOOL_BIN",
+            ("apktool", "apktool.bat"),
+            r"E:\IA LOCAL\tools\apktool\apktool.bat",
+        ),
         "version_args": ["-version"],
         "optionally_version_exit_zero": True,
     },
@@ -74,7 +120,12 @@ ENGINE_SPECS: tuple[dict[str, Any], ...] = (
         "name": "JDK 21",
         "license": "GPL-2.0-with-classpath-exception",
         "role": "runtime para JADX/APKTool/Ghidra",
-        "candidates": [r"E:\IA LOCAL\tools\jdk21\bin\java.exe"],
+        "candidates": _candidates(
+            "ULTRON_RE_JAVA_BIN",
+            ("java",),
+            r"E:\IA LOCAL\tools\jdk21\bin\java.exe",
+            dir_env=("JAVA_HOME", "bin/java.exe"),
+        ),
         "version_args": ["-version"],
         "optionally_version_exit_zero": True,
     },
@@ -83,7 +134,11 @@ ENGINE_SPECS: tuple[dict[str, Any], ...] = (
         "name": "WABT",
         "license": "Apache-2.0",
         "role": "inspeção de WebAssembly",
-        "candidates": [r"D:\IA_Local\ReverseEngineering\Tools\wabt\bin\wasm-objdump.exe"],
+        "candidates": _candidates(
+            "ULTRON_RE_WABT_BIN",
+            ("wasm-objdump",),
+            r"D:\IA_Local\ReverseEngineering\Tools\wabt\bin\wasm-objdump.exe",
+        ),
         "version_args": ["--version"],
         "optionally_version_exit_zero": True,
     },
@@ -92,7 +147,11 @@ ENGINE_SPECS: tuple[dict[str, Any], ...] = (
         "name": "Wireshark tshark",
         "license": "GPL-2.0+",
         "role": "capturas de rede registradas",
-        "candidates": [r"D:\IA_Local\ReverseEngineering\Tools\wireshark\tshark.exe"],
+        "candidates": _candidates(
+            "ULTRON_RE_TSHARK_BIN",
+            ("tshark",),
+            r"D:\IA_Local\ReverseEngineering\Tools\wireshark\tshark.exe",
+        ),
         "version_args": ["-v"],
         "optionally_version_exit_zero": True,
     },
@@ -101,7 +160,11 @@ ENGINE_SPECS: tuple[dict[str, Any], ...] = (
         "name": "MinGW gcc",
         "license": "GPL-3.0",
         "role": "compilação de artefatos de teste próprios",
-        "candidates": [r"D:\IA_Local\ReverseEngineering\Tools\mingw\bin\gcc.exe"],
+        "candidates": _candidates(
+            "ULTRON_RE_GCC_BIN",
+            ("gcc",),
+            r"D:\IA_Local\ReverseEngineering\Tools\mingw\bin\gcc.exe",
+        ),
         "version_args": ["--version"],
         "optionally_version_exit_zero": True,
     },

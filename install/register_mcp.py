@@ -11,7 +11,12 @@ import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-CONFIG = Path(r"C:\Users\Afranio\.config\opencode\opencode.json")
+CONFIG = Path(
+    os.environ.get(
+        "OPENCODE_CONFIG",
+        str(Path.home() / ".config" / "opencode" / "opencode.json"),
+    )
+)
 SERVER_KEY = "ultron-reverse-engineering"
 PYTHON = Path(sys.executable)
 

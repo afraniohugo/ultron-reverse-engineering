@@ -1,16 +1,16 @@
 OpenAI Codex v0.171.0
 --------
-workdir: C:\Users\Afranio\Desktop
+workdir: <USERPROFILE>\Desktop
 model: gpt-6-luna
 provider: openai
 approval: never
 sandbox: danger-full-access
 reasoning effort: high
 reasoning summaries: auto
-session id: 01a22286-ec21-78b1-985e-b4b710b1918b
+session id: <REDACTED_SESSION_ID>
 --------
 user
-Use the MCP server ultron-reverse-engineering, tool reverse_detect_binary, with path "E:\IA LOCAL\GitHub\ultron-reverse-engineering\samples\hello_v2.exe" and authorization "own". Report the exact JSON result including audit_id and sha256. Do not execute the target binary.
+Use the MCP server ultron-reverse-engineering, tool reverse_detect_binary, with path "<REPO_ROOT>\samples\hello_v2.exe" and authorization "own". Report the exact JSON result including audit_id and sha256. Do not execute the target binary.
 
 codex
 Vou chamar apenas a detec├º├úo est├ítica do MCP `ultron-reverse-engineering` com o caminho e a autoriza├º├úo indicados; n├úo vou executar o bin├írio.

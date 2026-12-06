@@ -1,6 +1,6 @@
 # PLAN — Ultron Reverse Engineering (P1)
 
-**Origem:** `/goal` Hermes → OpenCode | **Criado:** 2026-11-28 | **Repo:** `E:\IA LOCAL\GitHub\ultron-reverse-engineering`
+**Origem:** `/goal` Hermes → OpenCode | **Criado:** 2026-11-28 | **Repo:** `<REPO_ROOT>`
 
 ## Princípios
 

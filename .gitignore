@@ -10,3 +10,14 @@ reports/*.json
 samples/*.exe
 samples/*.apk
 backups/
+
+# Secrets & local env (never versioned)
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+token.json
+secrets/
+.venv/
+nul

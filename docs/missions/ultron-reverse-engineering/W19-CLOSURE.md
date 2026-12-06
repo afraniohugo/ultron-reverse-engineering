@@ -16,8 +16,8 @@
 
 ## Memória compartilhada
 
-- `E:\IA LOCAL\HANDOFF.md`: estado atual atualizado com merge, watchdog, chamadas de produção e auditoria.
-- `E:\IA LOCAL\notas\hermes-sessao\state\APRENDIZADOS.md`: entrada `28/11/2026 — Ultron RE v0.1.0 implantado em produção (P0)` com origem explícita `opencode`, receipts e campo "Aberto" (curadoria final permanece com Hermes).
+- `<LOCAL_ROOT>\HANDOFF.md`: estado atual atualizado com merge, watchdog, chamadas de produção e auditoria.
+- `<LOCAL_ROOT>\notas\hermes-sessao\state\APRENDIZADOS.md`: entrada `28/11/2026 — Ultron RE v0.1.0 implantado em produção (P0)` com origem explícita `opencode`, receipts e campo "Aberto" (curadoria final permanece com Hermes).
 
 ## SurrealDB
 
@@ -40,12 +40,12 @@ Registro `ultron_reverse_engineering:mission_20261128` (ns `afrantech`, db `core
 
 ## Limitações finais
 
-- ChatGPT não chama `reverse_*` diretamente (`TOOL_NOT_FOUND` no conector Ultron Next); ponte CLI enviada via Handoff, resposta pendente.
-- Ultron Next SYSTEM/USER não fazem passthrough de MCP externo; nenhuma alteração de produção foi feita para contornar isso.
+- ChatGPT não chama `reverse_*` diretamente (`TOOL_NOT_FOUND` no conector <local-orchestrator>); ponte CLI enviada via Handoff, resposta pendente.
+- <local-orchestrator> SYSTEM/USER não fazem passthrough de MCP externo; nenhuma alteração de produção foi feita para contornar isso.
 - ChatGPT Work = stack Codex desktop (config registrado; chamada MCP não observada nesta sessão).
 - DeepSeek Harness sem harness compatível local.
 - IDA Pro (sem licença), YARA nativo, Detect It Easy, Cutter, `ilspycmd` ausentes.
-- Arquivo `architecture_audit.py` alterado em disco com backup, sem commit no repo `afrantech-hermes` para não interferir em trabalho alheio.
+- Arquivo `architecture_audit.py` alterado em disco com backup, sem commit no repo `<private-orchestrator-repo>` para não interferir em trabalho alheio.
 
 ## Rollback
 

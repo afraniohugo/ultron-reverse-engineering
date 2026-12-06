@@ -8,7 +8,7 @@
 | 4 | Auditoria de segurança do Ultron | `reverse_extract_strings`, `reverse_yara_scan`, `reverse_generate_report` | strings extraídas com redação; regra YARA sem motor reporta `UNAVAILABLE` (sem falso positivo) |
 | 5 | Diagnóstico de incompatibilidades | `reverse_detect_binary`, `reverse_analyze_executable` | metadados PE (machine, subsystem, DLL characteristics) |
 | 6 | Comparação entre versões | `reverse_compare_versions` | `hello_v1.exe` vs `hello_v2.exe`: diff de imports/exports/contagem de funções |
-| 7 | Análise estrutural autorizada de Android | `reverse_analyze_apk`, `reverse_list_permissions`, `reverse_decompile_function` | APK próprio `FalaZe_Monitor_TAG03_v1.0.apk`: manifest via APKTool, permissões, componentes |
+| 7 | Análise estrutural autorizada de Android | `reverse_analyze_apk`, `reverse_list_permissions`, `reverse_decompile_function` | APK próprio `<sample-app>.apk`: manifest via APKTool, permissões, componentes |
 | 8 | Investigação de falhas em instaladores | `reverse_extract_strings`, `reverse_dependency_analysis` | aplicável a MSI/EXE (detecção PE + dependências) |
 | 9 | Recuperação de informações de componentes próprios sem código-fonte | `reverse_decompile_function` (JADX/Rizin), `reverse_generate_report` | JADX para DEX/Java; Rizin `pdc` para nativo; relatório gravado em `reports/` |
 

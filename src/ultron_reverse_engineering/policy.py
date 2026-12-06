@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -15,14 +16,29 @@ from typing import Iterable
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-DEFAULT_CONFIG: dict = {
-    "allowed_roots": [
+
+def _default_allowed_roots() -> list[str]:
+    roots = [
         str(REPO_ROOT / "samples"),
         str(REPO_ROOT / "work"),
-        str(Path("E:/IA LOCAL/lab")),
-        str(Path("E:/IA LOCAL/tools")),
-        str(Path("D:/IA_Local/ReverseEngineering/Tools")),
-    ],
+    ]
+    for env_name, fallback in (
+        ("ULTRON_RE_LAB_ROOT", "E:/IA LOCAL/lab"),
+        ("ULTRON_RE_TOOLS_ROOT", "E:/IA LOCAL/tools"),
+        ("ULTRON_RE_EXT_TOOLS_ROOT", "D:/IA_Local/ReverseEngineering/Tools"),
+    ):
+        val = os.environ.get(env_name, fallback).strip()
+        if val:
+            roots.append(str(Path(val)))
+    extra = os.environ.get("ULTRON_RE_ALLOWED_ROOTS", "")
+    for item in extra.split(os.pathsep):
+        if item.strip():
+            roots.append(str(Path(item.strip())))
+    return roots
+
+
+DEFAULT_CONFIG: dict = {
+    "allowed_roots": _default_allowed_roots(),
     "max_file_bytes": 268_435_456,
     "max_output_chars": 400_000,
     "default_timeout_ms": 120_000,

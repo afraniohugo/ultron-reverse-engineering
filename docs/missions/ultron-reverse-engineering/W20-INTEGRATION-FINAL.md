@@ -1,4 +1,4 @@
-# W20 — Integração operacional final (ChatGPT / ChatGPT Work / Ultron Next)
+# W20 — Integração operacional final (ChatGPT / ChatGPT Work / <local-orchestrator>)
 
 **Data:** 2026-11-28 | **Resultado:** PASS com uma ressalva de proveniência documentada
 
@@ -11,19 +11,19 @@
 Agente autenticado com conta ChatGPT (Codex CLI, `provider: openai`, modelo `gpt-6-luna`, sessão `01a22287-7e45-7e22-9d45-a9da297a6c03`) executou, via ferramenta `exec`:
 
 ```
-python "E:\IA LOCAL\GitHub\ultron-reverse-engineering\reverse_cli.py" --tool reverse_detect_binary --path "E:\IA LOCAL\GitHub\ultron-reverse-engineering\samples\hello_v2.exe" --authorization own
+python "<REPO_ROOT>\reverse_cli.py" --tool reverse_detect_binary --path "<REPO_ROOT>\samples\hello_v2.exe" --authorization own
 ```
 
 Resultado: `ok=true`, SHA-256 `89a590e7d45f3c253453400bc797e780e79de4811da43440aab1032e396cc7ca`, PE32+ x86-64, 18 seções, **audit_id `e8f8010031771e1e`**. Stdout integral em `receipts/W20-chatgpt-bridge-cli-output.txt`.
 
-## 3. Exposição controlada no Ultron Next
+## 3. Exposição controlada no <local-orchestrator>
 
 Implementada como módulo isolado `install/ultron-next/reverse-engineering.mjs`:
 
 - 15 ferramentas `ultron_reverse_*` no catálogo nativo; escopo **READ** para análise e **WRITE** apenas para `reverse_generate_report`.
 - Ponte via `reverse_cli.py` (mesma allowlist/redação/auditoria do MCP), `spawn` sem shell, timeout 180 s, limite de saída 2 MiB, argumentos filtrados.
 - `tools.mjs` patchado com import, `...REVERSE_SCOPES` e `...reverseToolSpecs(spec)`.
-- Aplicação elevada por tarefa SYSTEM **única** (`UltronRePatchW20`), removida após uso. Backup em `C:\ProgramData\UltronCommander\state\backups\w20-ultron-re-*`.
+- Aplicação elevada por tarefa SYSTEM **única** (`UltronRePatchW20`), removida após uso. Backup em `<PROGRAM_DATA_APP>\state\backups\w20-ultron-re-*`.
 - Correção de ambiente: SYSTEM não herdava site-packages do Python; a ponte agora usa ambiente controlado explícito.
 - Receipt: `receipts/W20-ultron-next-patch.json`.
 
@@ -42,15 +42,15 @@ Implementada como módulo isolado `install/ultron-next/reverse-engineering.mjs`:
 
 ## 6. Auditoria de arquitetura versionada
 
-- Patch isolado em branch `feat/ultron-re-health-audit` do `afrantech-hermes`, commit `2e63e66` (50 inserções apenas), PR **#652**.
-- Worktree `E:\IA LOCAL\GitHub\wt-ultron-re-health-audit-20261128` criada a partir de `main`; branch `pr-294` restaurada do backup — nenhuma interferência.
+- Patch isolado em branch `feat/ultron-re-health-audit` do `<private-orchestrator-repo>`, commit `2e63e66` (50 inserções apenas), PR **#652**.
+- Worktree `<LOCAL_ROOT>\GitHub\wt-ultron-re-health-audit-20261128` criada a partir de `main`; branch `pr-294` restaurada do backup — nenhuma interferência.
 - Sonda ao vivo: `ultron_reverse_health` `ok=true`, `tool_count=15`, `protocol=2025-11-25` em `services\architecture_audit\latest.json`.
 
 ## 7. Segurança e rollback
 
 - GameGuard, AI Router e serviços produtivos preservados; nenhum daemon/cron recorrente criado (tarefa SYSTEM única removida).
 - Tokens temporários removidos.
-- Rollback do patch Ultron Next: restaurar `tools.mjs` do backup `w20-ultron-re-*` e remover `src/reverse-engineering.mjs`; reiniciar :8765/:8768 (supervisor). Rollback do auditor: revert do PR #652.
+- Rollback do patch <local-orchestrator>: restaurar `tools.mjs` do backup `w20-ultron-re-*` e remover `src/reverse-engineering.mjs`; reiniciar :8765/:8768 (supervisor). Rollback do auditor: revert do PR #652.
 
 ## Ressalva de proveniência
 

@@ -29,9 +29,9 @@
 
 Integrado ao **auditor de arquitetura existente** (sem novo daemon/cron/kanban):
 
-- Arquivo: `E:\IA LOCAL\GitHub\afrantech-hermes\scripts\architecture_audit.py`.
+- Arquivo: `<LOCAL_ROOT>\GitHub\<private-orchestrator-repo>\scripts\architecture_audit.py`.
 - Nova função `audit_ultron_reverse()` registrada em `collect()` ao lado de `audit_ultron()`.
 - Executa o smoke stdio real (subprocess oculto, timeout 180 s), valida `tool_count=15`, `health=true` e `detect=PE`, e emite o check `ultron_reverse_health`; falha degrada para WARN e nunca quebra a auditoria.
-- Validação ao vivo: `E:\IA LOCAL\services\architecture_audit\latest.json` contém `ultron_reverse_health` com `ok=true`, `severity=ok`, `tool_count=15`, `protocol=2025-11-25`.
+- Validação ao vivo: `<LOCAL_ROOT>\services\architecture_audit\latest.json` contém `ultron_reverse_health` com `ok=true`, `severity=ok`, `tool_count=15`, `protocol=2025-11-25`.
 - Backup da versão anterior: `scripts\architecture_audit.py.bak_ultronre_20261128`.
-- Nota: o repositório `afrantech-hermes` estava com alterações de outro workstream na branch `pr-294`; por isso o arquivo foi alterado em disco com backup, sem commit/push que pudesse interferir no trabalho do titular.
+- Nota: o repositório `<private-orchestrator-repo>` estava com alterações de outro workstream na branch `pr-294`; por isso o arquivo foi alterado em disco com backup, sem commit/push que pudesse interferir no trabalho do titular.

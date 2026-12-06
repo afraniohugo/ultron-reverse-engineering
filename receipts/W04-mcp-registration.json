@@ -1,11 +1,11 @@
 {
   "action": "register_mcp",
   "server": "ultron-reverse-engineering",
-  "config": "C:\\Users\\Afranio\\.config\\opencode\\opencode.json",
+  "config": "<USERPROFILE>\\.config\\opencode\\opencode.json",
   "changed": false,
   "timestamp_utc": "2026-11-28T13:36:05.934756+00:00",
   "command": [
-    "C:\\Users\\Afranio\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
-    "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\mcp_server.py"
+    "<USERPROFILE>\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "<REPO_ROOT>\\mcp_server.py"
   ]
 }

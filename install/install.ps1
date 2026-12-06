@@ -1,7 +1,7 @@
 # Instalador do Ultron Reverse Engineering MCP (nao reinstala motores RE).
 $ErrorActionPreference = 'Stop'
-$repo = 'E:\IA LOCAL\GitHub\ultron-reverse-engineering'
-$python = 'C:\Users\Afranio\AppData\Local\Programs\Python\Python312\python.exe'
+$repo = if ($env:ULTRON_RE_REPO) { $env:ULTRON_RE_REPO } else { Split-Path -Parent $PSScriptRoot }
+$python = if ($env:ULTRON_RE_PYTHON) { $env:ULTRON_RE_PYTHON } else { (Get-Command python -ErrorAction Stop).Source }
 
 if (-not (Test-Path -LiteralPath $python)) { throw "PYTHON_MISSING: $python" }
 & $python -c "import mcp" 2>$null

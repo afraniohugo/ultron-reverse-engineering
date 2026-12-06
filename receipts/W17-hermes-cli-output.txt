@@ -1,6 +1,6 @@
 A an├ílise este├ítica rodou com sucesso no arquivo `samples\hello_v2.exe` (somente leitura; o bin├írio n├úo foi executado). O resultado foi gravado em:
 
-`E:\IA LOCAL\GitHub\ultron-reverse-engineering\receipts\W17-hermes-production.json`
+`<REPO_ROOT>\receipts\W17-hermes-production.json`
 
 - tool: reverse_analyze_executable
 - sha256: 89a590e7d45f3c253453400bc797e780e79de4811da43440aab1032e396cc7ca

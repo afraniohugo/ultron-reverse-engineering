@@ -23,4 +23,4 @@ Em uma instância stdio antiga do MCP (PIDs 2428 e 94772, criadas antes da corre
 
 ## Preservação
 
-Nenhum serviço AFRANTECH, GameGuard, AI Router ou Ultron Next foi reiniciado ou alterado.
+Nenhum serviço AFRANTECH, GameGuard, AI Router ou <local-orchestrator> foi reiniciado ou alterado.

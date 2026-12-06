@@ -2,14 +2,17 @@
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
-TARGET = Path(
-    sys.argv[1]
-    if len(sys.argv) > 1
-    else r"E:\IA LOCAL\GitHub\wt-ultron-re-health-audit-20261128\scripts\architecture_audit.py"
-)
+_DEFAULT_TARGET = os.environ.get("ULTRON_AUDIT_TARGET", "")
+if len(sys.argv) > 1:
+    TARGET = Path(sys.argv[1])
+elif _DEFAULT_TARGET:
+    TARGET = Path(_DEFAULT_TARGET)
+else:
+    TARGET = Path(__file__).resolve().parents[3] / "afrantech-hermes" / "scripts" / "architecture_audit.py"
 
 ANCHOR = "def audit_ultron() -> list[dict]:\n"
 COLLECT = "    results += audit_ultron()\n"
@@ -18,9 +21,9 @@ FUNCTION = ANCHOR + '''
 
 def audit_ultron_reverse() -> list[dict]:
     """Sonda somente leitura do Ultron RE MCP pelo transporte stdio real."""
-    repo = ROOT / "GitHub" / "ultron-reverse-engineering"
+    repo = Path(os.environ.get("ULTRON_RE_REPO", str(ROOT / "GitHub" / "ultron-reverse-engineering")))
     smoke = repo / "tests" / "mcp_transport_smoke.py"
-    python = pathlib.Path(r"C:\\Users\\Afranio\\AppData\\Local\\Programs\\Python\\Python312\\python.exe")
+    python = pathlib.Path(os.environ.get("ULTRON_RE_PYTHON", sys.executable))
     data = {"script": str(smoke), "available": smoke.is_file() and python.is_file()}
     if not data["available"]:
         return [check("ultron_reverse_health", False, "instalação do Ultron RE não localizada", "warn", data)]

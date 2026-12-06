@@ -21,7 +21,7 @@ Issue/PR de acompanhamento vinculada ao Project **#6 — AFRANTECH Operations** 
 
 ## Skills reutilizáveis
 
-- OpenCode/Hermes: `E:\IA LOCAL\skills-compartilhadas\ultron-reverse-engineering\SKILL.md` (carregada e visível no harness).
+- OpenCode/Hermes: `<LOCAL_ROOT>\skills-compartilhadas\ultron-reverse-engineering\SKILL.md` (carregada e visível no harness).
 - Metodologia: W01 (inventário), W02 (validação), W04 (integração), W05 (casos de uso), W06 (política/testes), W07 (homologação).
 
 ## Persistência e inicialização sob demanda
@@ -32,5 +32,5 @@ Issue/PR de acompanhamento vinculada ao Project **#6 — AFRANTECH Operations** 
 
 ## Não alterado (preservação)
 
-- Hermes/Ultron Next services, auto-starts, AI Router de produção, GameGuard, site AFRANTECH, ComfyUI/GPU.
+- Hermes/<local-orchestrator> services, auto-starts, AI Router de produção, GameGuard, site AFRANTECH, ComfyUI/GPU.
 - `APRENDIZADOS.md` (escrita exclusiva do Hermes) — checkpoint enviado via SurrealDB para consumo do orquestrador.

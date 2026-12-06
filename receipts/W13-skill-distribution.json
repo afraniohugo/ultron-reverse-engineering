@@ -2,8 +2,8 @@
   "timestamp_utc": "2026-11-28T13:36:23.979744+00:00",
   "skill_sha256": "13669ae6454bafc0b25b41ea476fff40d9f53762f9d17cf4b60a3dbd57bb49dd",
   "changes": [
-    "deployment_receipt:E:\\IA LOCAL\\skills-compartilhadas\\DEPLOYMENT-RECEIPT-20261128-ULTRON-RE.md",
-    "chatgpt_handoff:E:\\IA LOCAL\\knowledge\\hermes\\handoffs\\handoff_hermes\\inbox\\20261128_ULTRON_RE_SKILL.md"
+    "deployment_receipt:<LOCAL_ROOT>\\skills-compartilhadas\\DEPLOYMENT-RECEIPT-20261128-ULTRON-RE.md",
+    "chatgpt_handoff:<LOCAL_ROOT>\\knowledge\\hermes\\handoffs\\handoff_hermes\\inbox\\20261128_ULTRON_RE_SKILL.md"
   ],
   "status": "APPLIED"
 }
