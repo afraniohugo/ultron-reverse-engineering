@@ -8,7 +8,7 @@
 |---|---|
 | Comunicação MCP real | `tests/mcp_transport_smoke.py`: `initialize` → protocolo `2025-11-25`, `list_tools` = 15, `call_tool` health=true e detecção PE. Harness carregou as 15 ferramentas em tempo real. |
 | Análise estática funcional | `reverse_analyze_dll` no próprio `hello_v1.exe`: 46 imports; parser PE nativo + fallback rz-bin. |
-| Descompilação | JADX no APK próprio `FalaZe_Monitor_TAG03_v1.0.apk`; Rizin `pdc` em nativo (declarado como pseudocódigo). |
+| Descompilação | JADX no APK próprio `<sample-app>.apk`; Rizin `pdc` em nativo (declarado como pseudocódigo). |
 | Extração de metadados | PE32+, machine `0x8664`, subsystem, DLL characteristics, 82 funções via Rizin. |
 | Comparação entre versões | `reverse_compare_versions(hello_v1.exe, hello_v2.exe)` com `diff` estrutural. |
 | Delegação agente → motor | `open_code → ultron-reverse-engineering → Rizin/parser nativo/JADX → envelope com audit_id` **e** `Hermes → mcp__ultron_reverse_engineering__reverse_* → motor → JSON + auditoria` (W09, tarefa Kanban `t_d1a80857` concluída com 3 ferramentas). |

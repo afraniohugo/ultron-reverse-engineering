@@ -6,11 +6,15 @@
  * para analises e WRITE apenas para geracao de relatorio.
  */
 import { spawn } from "node:child_process";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { UltraError } from "./core.mjs";
 import { READ, WRITE } from "./auth.mjs";
 
-const PYTHON = "C:\\Users\\Afranio\\AppData\\Local\\Programs\\Python\\Python312\\python.exe";
-const CLI = "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\reverse_cli.py";
+const REPO_ROOT = process.env.ULTRON_RE_REPO ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
+const PYTHON = process.env.ULTRON_RE_PYTHON ?? "python";
+const CLI = process.env.ULTRON_RE_CLI ?? path.join(REPO_ROOT, "reverse_cli.py");
 const TIMEOUT_MS = 180_000;
 const MAX_OUTPUT = 2 * 1024 * 1024;
 
@@ -85,14 +89,14 @@ async function invoke(name, args, context) {
       env: {
         SystemRoot: process.env.SystemRoot ?? "C:\\Windows",
         PATH: process.env.PATH ?? "C:\\Windows\\system32;C:\\Windows",
-        TEMP: process.env.TEMP ?? "C:\\Windows\\Temp",
-        TMP: process.env.TMP ?? "C:\\Windows\\Temp",
+        TEMP: process.env.TEMP ?? os.tmpdir(),
+        TMP: process.env.TMP ?? os.tmpdir(),
         COMSPEC: process.env.COMSPEC ?? "C:\\Windows\\system32\\cmd.exe",
-        USERPROFILE: "C:\\Users\\Afranio",
-        APPDATA: "C:\\Users\\Afranio\\AppData\\Roaming",
-        LOCALAPPDATA: "C:\\Users\\Afranio\\AppData\\Local",
+        USERPROFILE: process.env.USERPROFILE ?? os.homedir(),
+        APPDATA: process.env.APPDATA ?? path.join(os.homedir(), "AppData", "Roaming"),
+        LOCALAPPDATA: process.env.LOCALAPPDATA ?? path.join(os.homedir(), "AppData", "Local"),
         PYTHONIOENCODING: "utf-8",
-        PYTHONPATH: "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\src;C:\\Users\\Afranio\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages",
+        PYTHONPATH: process.env.ULTRON_RE_PYTHONPATH ?? path.join(REPO_ROOT, "src"),
       },
     });
     let out = "";

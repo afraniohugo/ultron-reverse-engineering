@@ -6,7 +6,7 @@
   "target": "hello_v2.exe",
   "sha256": "89a590e7d45f3c253453400bc797e780e79de4811da43440aab1032e396cc7ca",
   "format": "PE",
-  "report_path": "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\reports\\reverse-report-3ffcb38e2a1c2456.md",
+  "report_path": "<REPO_ROOT>\\reports\\reverse-report-3ffcb38e2a1c2456.md",
   "audit_ids": [
     "ed7169ac25289b4e",
     "55ef3182e38965f0"

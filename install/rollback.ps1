@@ -1,8 +1,8 @@
 # Rollback: remove apenas o registro do Ultron RE MCP do opencode.json.
-# Nao remove ferramentas, nao altera servicos AFRANTECH.
+# Nao remove ferramentas, nao altera servicos locais.
 $ErrorActionPreference = 'Stop'
-$config = 'C:\Users\Afranio\.config\opencode\opencode.json'
-$repo = 'E:\IA LOCAL\GitHub\ultron-reverse-engineering'
+$config = if ($env:OPENCODE_CONFIG) { $env:OPENCODE_CONFIG } else { Join-Path $env:USERPROFILE '.config\opencode\opencode.json' }
+$repo = if ($env:ULTRON_RE_REPO) { $env:ULTRON_RE_REPO } else { Split-Path -Parent $PSScriptRoot }
 $backups = Join-Path $repo 'backups'
 $key = 'ultron-reverse-engineering'
 

@@ -10,7 +10,7 @@ Ultron Reverse Engineering v0.1.0 — MCP de análise reversa autorizada, soment
 - **W10:** descompilação C real com Ghidra 12.1.4 via REA (`ev_1852c99360e882fa7577461408b572ba559be98e47efc9e0da4ab3cf5e46326c`).
 - **W11:** cache de versões, identidade de instância stdio, encerramento de instâncias stale, auditoria v2 íntegra.
 - **W12:** gates de segurança verificados; CI PASS; nenhum merge automático.
-- **W13:** skill distribuída a OpenCode, Hermes, Codex, Gemini, Copilot, Ultron Next e aviso Handoff para ChatGPT.
+- **W13:** skill distribuída a OpenCode, Hermes, Codex, Gemini, Copilot, <local-orchestrator> e aviso Handoff para ChatGPT.
 - **W14:** checkpoint final no SurrealDB (`verified_readback=true`), Project #6 em `Revisão`.
 
 ## Qualidade

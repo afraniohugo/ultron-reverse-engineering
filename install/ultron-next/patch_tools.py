@@ -2,11 +2,18 @@
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from pathlib import Path
 
-SOURCE = Path(r"C:\ProgramData\UltronCommander\app\ultron-next\src\tools.mjs")
+_PROGRAM_DATA = os.environ.get("ProgramData", r"C:\ProgramData")
+SOURCE = Path(
+    os.environ.get(
+        "ULTRON_RUNTIME_TOOLS_MJS",
+        str(Path(_PROGRAM_DATA) / "UltronCommander" / "app" / "ultron-next" / "src" / "tools.mjs"),
+    )
+)
 OUTPUT = Path(__file__).resolve().parent / "tools.patched.mjs"
 
 IMPORT_ANCHOR = 'import { androidToolSpecs } from "./android.mjs";\n'

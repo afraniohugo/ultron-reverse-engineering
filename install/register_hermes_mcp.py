@@ -3,19 +3,23 @@
 from __future__ import annotations
 
 import datetime as dt
+import os
 import shutil
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-CONFIG = Path(r"C:\Users\Afranio\AppData\Local\hermes\config.yaml")
+_LOCAL_APPDATA = Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
+CONFIG = Path(os.environ.get("HERMES_CONFIG", str(_LOCAL_APPDATA / "hermes" / "config.yaml")))
+PYTHON_BIN = os.environ.get("ULTRON_RE_PYTHON", sys.executable)
 KEY = "ultron_reverse_engineering"
 
 STANZA = f"""  {KEY}:
-    command: C:\\Users\\Afranio\\AppData\\Local\\Programs\\Python\\Python312\\python.exe
+    command: {PYTHON_BIN}
     args:
-      - 'E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\mcp_server.py'
+      - '{REPO / "mcp_server.py"}'
     env:
-      PYTHONPATH: 'E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\src'
+      PYTHONPATH: '{REPO / "src"}'
       PYTHONIOENCODING: utf-8
     connect_timeout: 60.0
     enabled: true

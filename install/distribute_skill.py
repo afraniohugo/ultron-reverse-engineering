@@ -9,22 +9,29 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import os
 import shutil
+import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SOURCE = Path(r"E:\IA LOCAL\skills-compartilhadas\ultron-reverse-engineering\SKILL.md")
+HOME = Path.home()
+LOCAL_APPDATA = Path(os.environ.get("LOCALAPPDATA", str(HOME / "AppData" / "Local")))
+SKILLS_SHARE_DIR = Path(os.environ.get("ULTRON_RE_SKILLS_DIR", str(REPO)))
+SOURCE = Path(os.environ.get("ULTRON_RE_SKILL_SOURCE", str(SKILLS_SHARE_DIR / "ultron-reverse-engineering" / "SKILL.md")))
+if not SOURCE.is_file() and (REPO / "SKILL.md").is_file():
+    SOURCE = REPO / "SKILL.md"
 BACKUPS = REPO / "backups" / "skill-distribution"
-PYTHON = r"C:\Users\Afranio\AppData\Local\Programs\Python\Python312\python.exe"
-SERVER = r"E:\IA LOCAL\GitHub\ultron-reverse-engineering\mcp_server.py"
-SRC_DIR = r"E:\IA LOCAL\GitHub\ultron-reverse-engineering\src"
+PYTHON = os.environ.get("ULTRON_RE_PYTHON", sys.executable)
+SERVER = str(REPO / "mcp_server.py")
+SRC_DIR = str(REPO / "src")
 KEY = "ultron-reverse-engineering"
 
 SKILL_DIRS = [
-    Path(r"C:\Users\Afranio\.codex\skills"),
-    Path(r"C:\Users\Afranio\.gemini\skills"),
-    Path(r"C:\Users\Afranio\.copilot\skills"),
-    Path(r"C:\Users\Afranio\.agents\skills"),
+    HOME / ".codex" / "skills",
+    HOME / ".gemini" / "skills",
+    HOME / ".copilot" / "skills",
+    HOME / ".agents" / "skills",
 ]
 
 
@@ -86,7 +93,7 @@ def main() -> int:
         changes.append(f"skill_copy:{target}")
 
     # 2) Codex — registro MCP em config.toml
-    codex = Path(r"C:\Users\Afranio\.codex\config.toml")
+    codex = Path(os.environ.get("CODEX_CONFIG", str(HOME / ".codex" / "config.toml")))
     # TOML: aspas simples = string literal (evita \U sendo lido como escape unicode)
     block = (
         "[mcp_servers.ultron-reverse-engineering]\n"
@@ -100,7 +107,7 @@ def main() -> int:
         changes.append(f"codex_mcp:{codex}")
 
     # 3) Copilot — registro MCP
-    copilot = Path(r"C:\Users\Afranio\.copilot\mcp-config.json")
+    copilot = Path(os.environ.get("COPILOT_MCP_CONFIG", str(HOME / ".copilot" / "mcp-config.json")))
 
     def copilot_mutate(data: dict) -> None:
         data.setdefault("mcpServers", {})[KEY] = {
@@ -115,15 +122,16 @@ def main() -> int:
         changes.append(f"copilot_mcp:{copilot}")
 
     # 4) Gemini — grant de leitura da skill
-    gemini = Path(r"C:\Users\Afranio\.gemini\config\config.json")
-    grant = "read_file(E:/IA LOCAL/skills-compartilhadas/ultron-reverse-engineering/SKILL.md)"
+    gemini = Path(os.environ.get("GEMINI_CONFIG", str(HOME / ".gemini" / "config" / "config.json")))
+    skills_prefix = SKILLS_SHARE_DIR.as_posix().rstrip("/")
+    grant = f"read_file({SOURCE.as_posix()})"
 
     def gemini_mutate(node) -> None:
         if isinstance(node, dict):
             for value in node.values():
                 gemini_mutate(value)
         elif isinstance(node, list):
-            if any(isinstance(x, str) and x.startswith("read_file(E:/IA LOCAL/skills-compartilhadas/") for x in node):
+            if any(isinstance(x, str) and x.startswith(f"read_file({skills_prefix}/") for x in node):
                 if grant not in node:
                     node.append(grant)
             else:
@@ -133,8 +141,8 @@ def main() -> int:
     if write_json(gemini, gemini_mutate):
         changes.append(f"gemini_grant:{gemini}")
 
-    # 5) Ultron Next — índice nativo (arquivo plano workspace/skills/<slug>.md)
-    workspace = Path(r"C:\Users\Afranio\AppData\Local\UltronCommander\workspace\skills")
+    # 5) Runtime local — índice nativo (arquivo plano workspace/skills/<slug>.md)
+    workspace = Path(os.environ.get("ULTRON_WORKSPACE_SKILLS", str(LOCAL_APPDATA / "UltronCommander" / "workspace" / "skills")))
     flat = workspace / f"{KEY}.md"
     body = content.split("---", 2)[-1].lstrip("\n") if content.startswith("---") else content
     front = (
@@ -153,33 +161,35 @@ def main() -> int:
         flat.write_text(front + body, encoding="utf-8")
         changes.append(f"ultron_native_skill:{flat}")
 
-    # 6) Recibo de implantação na biblioteca compartilhada
-    receipt = Path(r"E:\IA LOCAL\skills-compartilhadas\DEPLOYMENT-RECEIPT-20261128-ULTRON-RE.md")
+    # 6) Recibo de implantação
+    receipt = Path(os.environ.get("ULTRON_RE_DEPLOYMENT_RECEIPT", str(REPO / "receipts" / "DEPLOYMENT-RECEIPT-ULTRON-RE.md")))
+    receipt.parent.mkdir(parents=True, exist_ok=True)
     receipt.write_text(
         "# Deployment Receipt — ultron-reverse-engineering\n\n"
         f"- Data: {dt.datetime.now(dt.timezone.utc).isoformat()}\n"
-        "- Origem: E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering (release v0.1.0)\n"
+        f"- Origem: {REPO}\n"
         f"- SKILL.md SHA-256: `{digest}`\n"
-        "- Destinatários: OpenCode, Hermes, Codex, Gemini CLI, GitHub Copilot, Ultron Next (índice nativo)\n"
+        "- Destinatários: OpenCode, Hermes, Codex, Gemini CLI, GitHub Copilot\n"
         "- MCP registrado em: opencode.json, Hermes config.yaml, Codex config.toml, Copilot mcp-config.json\n"
-        "- Verificador: OpenCode (execução headless) — receipts/W09-hermes-result.json\n"
-        "- Nota: APRENDIZADOS.md não foi alterado (escrita exclusiva do Hermes).\n",
+        "- Verificador: receipts/W09-hermes-result.json\n"
+        "- Nota: APRENDIZADOS.md não foi alterado.\n",
         encoding="utf-8",
     )
     changes.append(f"deployment_receipt:{receipt}")
 
-    # 7) Aviso no Handoff para ChatGPT (somente leitura, sem escrita em APRENDIZADOS)
-    inbox = Path(r"E:\IA LOCAL\knowledge\hermes\handoffs\handoff_hermes\inbox")
-    if inbox.is_dir():
+    # 7) Aviso opcional no diretório de handoff configurado via ULTRON_RE_HANDOFF_INBOX
+    inbox_env = os.environ.get("ULTRON_RE_HANDOFF_INBOX", "").strip()
+    inbox = Path(inbox_env) if inbox_env else None
+    if inbox and inbox.is_dir():
         note = inbox / "20261128_ULTRON_RE_SKILL.md"
         note.write_text(
             "# Ultron RE skill disponível\n\n"
-            "Skill: `E:\\IA LOCAL\\skills-compartilhadas\\ultron-reverse-engineering\\SKILL.md`\n"
+            f"Skill: `{SOURCE}`\n"
             "MCP: `ultron-reverse-engineering` (15 ferramentas `reverse_*`)\n"
-            "Somente leitura; artefatos próprios/autorizados. Release v0.1.0.\n",
+            "Somente leitura; artefatos próprios/autorizados.\n",
             encoding="utf-8",
         )
-        changes.append(f"chatgpt_handoff:{note}")
+        changes.append(f"handoff:{note}")
 
     (REPO / "receipts" / "W13-skill-distribution.json").write_text(
         json.dumps(

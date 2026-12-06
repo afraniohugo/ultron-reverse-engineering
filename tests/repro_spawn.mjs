@@ -1,12 +1,17 @@
 import { spawn } from "node:child_process";
-const PYTHON = "C:\\Users\\Afranio\\AppData\\Local\\Programs\\Python\\Python312\\python.exe";
-const CLI = "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\reverse_cli.py";
-const target = "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\samples\\hello_v2.exe";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const PYTHON = process.env.ULTRON_RE_PYTHON ?? "python";
+const CLI = path.join(ROOT, "reverse_cli.py");
+const target = path.join(ROOT, "samples", "hello_v2.exe");
 const env = {
   ...process.env,
   PYTHONIOENCODING: "utf-8",
-  USERPROFILE: "C:\\Users\\Afranio",
-  PYTHONPATH: "E:\\IA LOCAL\\GitHub\\ultron-reverse-engineering\\src;C:\\Users\\Afranio\\AppData\\Local\\Programs\\Python\\Python312\\Lib\\site-packages",
+  USERPROFILE: process.env.USERPROFILE ?? os.homedir(),
+  PYTHONPATH: path.join(ROOT, "src"),
 };
 const child = spawn(PYTHON, [CLI, "--tool", "reverse_detect_binary", "--path", target], {
   windowsHide: true, shell: false, stdio: ["ignore", "pipe", "pipe"], env,

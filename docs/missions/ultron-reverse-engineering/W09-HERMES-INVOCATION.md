@@ -8,7 +8,7 @@
 
 ## Evidência
 
-- Comando executado: `hermes -z "<brief>" --cli --yolo` com o prompt em `W09-HERMES-BRIEF.md`, lendo `C:\Users\Afranio\AppData\Local\hermes\config.yaml` (onde o servidor `ultron_reverse_engineering` foi registrado em `mcp_servers`).
+- Comando executado: `hermes -z "<brief>" --cli --yolo` com o prompt em `W09-HERMES-BRIEF.md`, lendo `<USERPROFILE>\AppData\Local\hermes\config.yaml` (onde o servidor `ultron_reverse_engineering` foi registrado em `mcp_servers`).
 - Resultado gravado pelo próprio Hermes em `receipts/W09-hermes-result.json` (`status: COMPLETED`, `timestamp 2026-11-28T01:12:00-03:00`).
 - Ferramentas chamadas (confirmado no JSON): `mcp__ultron_reverse_engineering__reverse_detect_binary` e `mcp__ultron_reverse_engineering__reverse_analyze_dll`.
 - SHA-256 do alvo: `c1f1d8f1d361efec895ea47e993314203154d5d76ef28beb7a7d9a32f52d6522` (idêntico ao registrado pelo OpenCode).

@@ -1,6 +1,6 @@
 """Ponte opcional para o MCP REA já homologado no host.
 
-Reaproveita a configuração real em `C:/Users/Afranio/.config/opencode/opencode.json`.
+Reaproveita a configuração do OpenCode (`$OPENCODE_CONFIG` ou `~/.config/opencode/opencode.json`).
 Uma sequência de análise (open → analyze → close) usa **uma única sessão stdio**,
 pois o estado do binário aberto vive no processo REA daquela sessão.
 """
@@ -14,7 +14,12 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, AsyncIterator
 
-OPENCODE_CONFIG = Path(r"C:\Users\Afranio\.config\opencode\opencode.json")
+OPENCODE_CONFIG = Path(
+    os.environ.get(
+        "OPENCODE_CONFIG",
+        str(Path.home() / ".config" / "opencode" / "opencode.json"),
+    )
+)
 
 
 def _server_config() -> dict[str, Any]:

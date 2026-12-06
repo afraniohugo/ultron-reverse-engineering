@@ -1,7 +1,7 @@
-﻿{
+{
     "ok":  true,
     "applied_utc":  "2026-11-28T14:18:22.7822601Z",
-    "backup":  "C:\\ProgramData\\UltronCommander\\state\\backups\\w20-ultron-re-20261128T111822Z",
+    "backup":  "<PROGRAM_DATA_APP>\\state\\backups\\w20-ultron-re-20261128T111822Z",
     "tools_sha256":  "644D9649A1C4F3784E6C3E385348B6359B79A96D6233A72F3B7D30AD788FCB81",
     "module_sha256":  "CBDC2058091C46F05837DBE5C47357D470F798E0EC9DE5976DA3308B03B53F21"
 }

@@ -4,10 +4,10 @@
 
 | Agente | Mecanismo | Estado |
 |---|---|---|
-| OpenCode | `opencode.json` → `skills: E:/IA LOCAL/skills-compartilhadas` (descoberta por diretório) | ✅ skill carregada no harness |
+| OpenCode | `opencode.json` → `skills: <LOCAL_ROOT>/skills-compartilhadas` (descoberta por diretório) | ✅ skill carregada no harness |
 | Hermes Agent | `config.yaml` → `skills.external_dirs` inclui a biblioteca compartilhada + MCP registrado em `mcp_servers.ultron_reverse_engineering` | ✅ doc e ferramentas disponíveis |
-| Ultron Next (plugin OpenCode) | herda `opencode.json` | ✅ |
-| Ultron Next (índice nativo) | `...\UltronCommander\workspace\skills\ultron-reverse-engineering.md` com frontmatter `name/description/version/tags/updated_at` | ✅ arquivo plano criado |
+| <local-orchestrator> (plugin OpenCode) | herda `opencode.json` | ✅ |
+| <local-orchestrator> (índice nativo) | `...\<local-orchestrator>\workspace\skills\ultron-reverse-engineering.md` com frontmatter `name/description/version/tags/updated_at` | ✅ arquivo plano criado |
 | Codex | cópia em `.codex\skills\...` + `[mcp_servers.ultron-reverse-engineering]` em `config.toml` | ✅ TOML validado |
 | Gemini CLI / Antigravity | cópia em `.gemini\skills\...` + grant `read_file(...)` em `config.json` | ✅ JSON validado |
 | GitHub Copilot | cópia em `.copilot\skills\...` + servidor em `.copilot\mcp-config.json` | ✅ JSON validado |
